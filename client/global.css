@@ -1,0 +1,341 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme - Virtual Closet App
+   * Color palette designed for modern fashion/wardrobe app
+   */
+  :root {
+    /* Background and text */
+    --background: 270 30% 97%;
+    --foreground: 270 10% 20%;
+
+    /* Card surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 270 10% 20%;
+
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 270 10% 20%;
+
+    /* Primary - Pastel mint green */
+    --primary: 150 70% 60%;
+    --primary-foreground: 270 10% 20%;
+
+    /* Secondary - Pastel lavender purple */
+    --secondary: 260 70% 70%;
+    --secondary-foreground: 270 10% 20%;
+
+    /* Muted - Soft gray tones */
+    --muted: 270 20% 88%;
+    --muted-foreground: 270 10% 50%;
+
+    /* Accent - Pastel rose pink */
+    --accent: 350 80% 70%;
+    --accent-foreground: 270 10% 20%;
+
+    /* Destructive - Soft red */
+    --destructive: 0 75% 65%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders and inputs */
+    --border: 270 20% 90%;
+    --input: 270 30% 95%;
+    --ring: 150 70% 60%;
+
+    /* Radius */
+    --radius: 0.75rem;
+
+    /* Sidebar (if used) */
+    --sidebar-background: 270 30% 96%;
+    --sidebar-foreground: 270 10% 20%;
+    --sidebar-primary: 150 70% 60%;
+    --sidebar-primary-foreground: 270 10% 20%;
+    --sidebar-accent: 260 70% 70%;
+    --sidebar-accent-foreground: 270 10% 20%;
+    --sidebar-border: 270 20% 90%;
+    --sidebar-ring: 150 70% 60%;
+  }
+
+  .dark {
+    --background: 270 20% 18%;
+    --foreground: 270 20% 95%;
+
+    --card: 270 20% 24%;
+    --card-foreground: 270 20% 95%;
+
+    --popover: 270 20% 24%;
+    --popover-foreground: 270 20% 95%;
+
+    --primary: 150 60% 65%;
+    --primary-foreground: 270 20% 18%;
+
+    --secondary: 260 60% 75%;
+    --secondary-foreground: 270 20% 18%;
+
+    --muted: 270 20% 35%;
+    --muted-foreground: 270 10% 70%;
+
+    --accent: 350 70% 70%;
+    --accent-foreground: 270 20% 18%;
+
+    --destructive: 0 70% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 270 20% 32%;
+    --input: 270 20% 28%;
+    --ring: 150 60% 65%;
+
+    --sidebar-background: 270 20% 18%;
+    --sidebar-foreground: 270 20% 95%;
+    --sidebar-primary: 150 60% 65%;
+    --sidebar-primary-foreground: 270 20% 18%;
+    --sidebar-accent: 260 60% 75%;
+    --sidebar-accent-foreground: 270 20% 18%;
+    --sidebar-border: 270 20% 32%;
+    --sidebar-ring: 150 60% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rounding" 1;
+  }
+
+  :where(p, span, li, h1, h2, h3, h4, h5, h6, a, button, label, td, th) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  pre,
+  code {
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  /* Smooth transitions */
+  button {
+    @apply transition-all duration-200;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+}
+
+/* Custom Animations */
+@layer utilities {
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideInDown {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes glow {
+    0%,
+    100% {
+      box-shadow: 0 0 5px rgba(168, 85, 247, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.6);
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -1000px 0;
+    }
+    100% {
+      background-position: 1000px 0;
+    }
+  }
+
+  @keyframes bounce-slow {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+
+  @keyframes pulse-glow {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.8;
+    }
+  }
+
+  .animate-fadeIn {
+    animation: fadeIn 0.6s ease-out;
+  }
+
+  .animate-slideInUp {
+    animation: slideInUp 0.6s ease-out;
+  }
+
+  .animate-slideInDown {
+    animation: slideInDown 0.6s ease-out;
+  }
+
+  .animate-slideInLeft {
+    animation: slideInLeft 0.6s ease-out;
+  }
+
+  .animate-slideInRight {
+    animation: slideInRight 0.6s ease-out;
+  }
+
+  .animate-scaleIn {
+    animation: scaleIn 0.6s ease-out;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-glow {
+    animation: glow 3s ease-in-out infinite;
+  }
+
+  .animate-shimmer {
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  .animate-bounce-slow {
+    animation: bounce-slow 2s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  /* Stagger animations for lists */
+  .stagger-fade > * {
+    animation: fadeIn 0.6s ease-out both;
+  }
+
+  .stagger-fade > *:nth-child(1) {
+    animation-delay: 0.1s;
+  }
+
+  .stagger-fade > *:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  .stagger-fade > *:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+
+  .stagger-fade > *:nth-child(4) {
+    animation-delay: 0.4s;
+  }
+
+  .stagger-fade > *:nth-child(5) {
+    animation-delay: 0.5s;
+  }
+
+  .stagger-fade > *:nth-child(n + 6) {
+    animation-delay: 0.6s;
+  }
+
+  /* Smooth hover effects */
+  .hover-lift {
+    @apply hover:shadow-xl hover:-translate-y-1 transition-all duration-300;
+  }
+
+  .hover-glow {
+    @apply hover:shadow-lg transition-all duration-300;
+  }
+
+  .group-hover-lift .group:hover {
+    @apply -translate-y-1;
+  }
+}
